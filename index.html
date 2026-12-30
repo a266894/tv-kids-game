@@ -1,0 +1,707 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>快乐学一学 · 儿童电视游戏</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;height:100%;}
+body{
+  background:#0b1220;
+  background:-webkit-radial-gradient(50% 30%, #22406f, #0b1220);
+  background:radial-gradient(circle at 50% 30%, #22406f, #0b1220);
+  color:#ffffff;
+  font-family:"Microsoft YaHei","PingFang SC","Heiti SC","SimHei",Arial,sans-serif;
+  overflow:hidden;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.screen{
+  position:fixed;top:0;right:0;bottom:0;left:0;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  padding:24px 32px;padding:5vmin 6vmin;text-align:center;
+}
+.hidden{display:none !important;}
+.focusable{
+  outline:none;cursor:pointer;
+  -webkit-transition:-webkit-transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.focused{
+  -webkit-transform:scale(1.05);transform:scale(1.05);
+  box-shadow:0 0 0 8px #ffdf4d, 0 0 0 12px rgba(255,255,255,.9), 0 0 60px 10px rgba(255,223,77,.75);
+  box-shadow:0 0 0 .8vmin #ffdf4d, 0 0 0 1.2vmin rgba(255,255,255,.9), 0 0 6vmin 1vmin rgba(255,223,77,.75);
+  border-color:#fffbe6 !important;z-index:4;
+}
+/* ===== 主菜单 ===== */
+.menu-title{
+  margin:0 0 12px;font-size:56px;font-size:10vmin;line-height:1.05;font-weight:900;
+  color:#ffe14d;letter-spacing:2px;
+  text-shadow:0 6px 0 #b8791a, 0 0 40px rgba(255,214,64,.55);
+  text-shadow:0 .6vmin 0 #b8791a, 0 0 4vmin rgba(255,214,64,.55);
+}
+.menu-sub{margin:0 0 28px;font-size:22px;font-size:3.6vmin;color:#d7e6ff;}
+.cards{
+  display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+}
+.card{
+  width:220px;height:260px;width:26vmin;height:31vmin;margin:2vmin;
+  border-radius:32px;border-radius:3.6vmin;
+  background:#172c4c;border:.7vmin solid rgba(255,255,255,.22);
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+}
+.card[data-mode="color"]{background:#331f42;}
+.card[data-mode="shape"]{background:#122f47;}
+.card[data-mode="count"]{background:#3a3110;}
+.card .card-icon{width:120px;height:120px;width:13vmin;height:13vmin;}
+.card .card-icon svg{width:100%;height:100%;display:block;}
+.card .card-name{font-size:52px;font-size:5.8vmin;font-weight:900;margin-top:1vmin;}
+.card .card-desc{font-size:24px;font-size:2.7vmin;color:#c6d8f5;margin-top:.6vmin;}
+.menu-hint{margin-top:36px;margin-top:4vmin;font-size:22px;font-size:2.6vmin;color:#93a9cc;}
+/* ===== 游戏页 ===== */
+.game-head{font-size:26px;font-size:2.9vmin;color:#b7ccee;margin:0 0 6px;letter-spacing:.2vmin;}
+.prompt{
+  font-size:64px;font-size:7vmin;font-weight:900;margin:8px 0 20px;
+  text-shadow:0 .4vmin 0 rgba(0,0,0,.35);
+}
+.options{
+  display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+}
+.option{
+  border-radius:32px;border-radius:3.4vmin;border:.8vmin solid rgba(255,255,255,.5);
+  background:#12365e;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  overflow:hidden;
+}
+.color-option{width:210px;height:210px;width:28vmin;height:28vmin;margin:2vmin;}
+.shape-option{width:260px;height:260px;width:30vmin;height:30vmin;margin:2vmin;background:#14243f;}
+.shape-option svg{width:80%;height:80%;display:block;}
+.number-option{
+  width:190px;height:190px;width:24vmin;height:24vmin;margin:2vmin;
+  font-size:110px;font-size:13vmin;font-weight:900;color:#3a2a00;
+  background:#ffd21f;border-color:#fff3b0;
+}
+.count-items{
+  display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  max-width:90vmin;margin:0 0 4px;
+}
+.count-item{width:120px;height:120px;width:13vmin;height:13vmin;margin:1vmin;}
+.count-item svg{width:100%;height:100%;display:block;}
+.feedback{
+  min-height:44px;min-height:6vmin;margin-top:14px;margin-top:2.4vmin;
+  font-size:36px;font-size:4vmin;font-weight:800;color:#8fe6b0;
+}
+.feedback.bad{color:#ffd85f;}
+.hint{
+  position:fixed;bottom:20px;bottom:2.4vmin;left:0;right:0;
+  font-size:20px;font-size:2.3vmin;color:#8296b8;padding:0 4vmin;
+}
+/* ===== 完成页 ===== */
+.complete-stars{font-size:44px;font-size:6vmin;color:#ffe14d;letter-spacing:1vmin;}
+.complete-title{font-size:60px;font-size:8vmin;font-weight:900;color:#ffe14d;margin:6px 0;}
+.complete-sub{font-size:30px;font-size:3.6vmin;color:#d9e7ff;margin:0 0 28px;}
+.buttons{display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;flex-wrap:wrap;}
+.big-btn{
+  font-size:40px;font-size:4.6vmin;font-weight:900;color:#0c1424;
+  padding:20px 44px;padding:2.4vmin 5vmin;margin:2vmin;
+  border-radius:3vmin;border:.7vmin solid #ffffff;
+}
+.big-btn.again{background:#34c759;}
+.big-btn.menu-btn{background:#4aa3ff;}
+/* ===== 庆祝浮层 ===== */
+.celebrate{
+  position:fixed;top:0;right:0;bottom:0;left:0;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  background:rgba(7,13,25,.78);z-index:20;
+}
+.celebrate .check{width:380px;height:380px;width:36vmin;height:36vmin;
+  -webkit-animation:pop .35s ease;animation:pop .35s ease;}
+.celebrate .check svg{width:100%;height:100%;display:block;}
+.celebrate-text{font-size:80px;font-size:8vmin;font-weight:900;color:#ffe14d;margin-top:2vmin;
+  text-shadow:0 .5vmin 0 #b8791a;}
+.celebrate-stars{font-size:70px;font-size:7vmin;color:#ffe14d;letter-spacing:2vmin;}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.4);opacity:0}60%{-webkit-transform:scale(1.15);opacity:1}100%{-webkit-transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@-webkit-keyframes shake{0%,100%{margin-left:2vmin}20%,60%{margin-left:.6vmin}40%,80%{margin-left:3.4vmin}}
+@keyframes shake{0%,100%{margin-left:2vmin}20%,60%{margin-left:.6vmin}40%,80%{margin-left:3.4vmin}}
+.shake{-webkit-animation:shake .4s ease;animation:shake .4s ease;}
+/* ===== 提示条 ===== */
+.toast{
+  position:fixed;top:4vmin;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);
+  background:rgba(0,0,0,.75);color:#ffffff;font-size:30px;font-size:3vmin;
+  padding:1.4vmin 3vmin;border-radius:2vmin;opacity:0;z-index:40;
+  -webkit-transition:opacity .2s ease;transition:opacity .2s ease;pointer-events:none;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="menu" class="screen"></section>
+  <section id="game" class="screen hidden"></section>
+  <section id="complete" class="screen hidden"></section>
+</div>
+<div id="toast" class="toast"></div>
+<div id="celebrate" class="celebrate hidden"></div>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 题库数据 ---------- */
+  var COLORS = [
+    {name:"红色", hex:"#ef3e36"},
+    {name:"蓝色", hex:"#2f80ed"},
+    {name:"黄色", hex:"#ffd21f"},
+    {name:"绿色", hex:"#2ecc71"},
+    {name:"橙色", hex:"#ff8a1f"},
+    {name:"紫色", hex:"#9b51e0"},
+    {name:"粉色", hex:"#ff67b3"},
+    {name:"棕色", hex:"#8a5a2b"}
+  ];
+  var SHAPES = [
+    {key:"circle", name:"圆形"},
+    {key:"square", name:"正方形"},
+    {key:"triangle", name:"三角形"},
+    {key:"star", name:"星形"},
+    {key:"rectangle", name:"长方形"},
+    {key:"diamond", name:"菱形"},
+    {key:"heart", name:"心形"}
+  ];
+  var TOTAL_QUESTIONS = 8;
+  var NUM_MIN = 1, NUM_MAX = 5;
+
+  /* ---------- 全局状态机 ---------- */
+  var state = {
+    screen:"menu", mode:null, questions:[], qIndex:0,
+    focus:0, focusables:[], locked:false, muted:false, token:0
+  };
+
+  /* ---------- 基础工具 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function randInt(n){ return Math.floor(Math.random()*n); }
+  function pick(arr){ return arr[randInt(arr.length)]; }
+  function shuffle(a){
+    var i, j, t;
+    for(i=a.length-1;i>0;i--){ j=randInt(i+1); t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function toArray(list){
+    var a=[], i;
+    for(i=0;i<list.length;i++){ a.push(list[i]); }
+    return a;
+  }
+  function hasClass(el,c){
+    if(!el) return false;
+    if(el.classList && el.classList.contains){ return el.classList.contains(c); }
+    return (" "+el.className+" ").indexOf(" "+c+" ")>-1;
+  }
+  function addClass(el,c){
+    if(!el) return;
+    if(el.classList && el.classList.add){ el.classList.add(c); return; }
+    if(!hasClass(el,c)){ el.className=(String(el.className)+" "+c).replace(/^\s+/,""); }
+  }
+  function removeClass(el,c){
+    if(!el) return;
+    if(el.classList && el.classList.remove){ el.classList.remove(c); return; }
+    var s=" "+String(el.className)+" ";
+    el.className=s.replace(" "+c+" "," ").replace(/^\s+|\s+$/g,"");
+  }
+  function bind(el, fn){
+    el.onclick=function(e){ if(e && e.preventDefault){ e.preventDefault(); } fn(); };
+    el.__activate=fn;
+  }
+  function cnNum(n){
+    var arr=["零","一","二","三","四","五","六","七","八","九"];
+    return (n>=0 && n<arr.length) ? arr[n] : String(n);
+  }
+  function speakPrompt(q){ speak(q.prompt); }
+  function speakFocus(){
+    var f=state.focusables, el, s;
+    if(!f || !f.length){ return; }
+    el=f[state.focus];
+    if(el && el.getAttribute){
+      s=el.getAttribute("data-speak");
+      if(s){ speak(s); }
+    }
+  }
+
+  /* ---------- 出题 ---------- */
+  function twoDistractors(pool, correct, same){
+    var cand=[], i;
+    for(i=0;i<pool.length;i++){ if(!same(pool[i], correct)){ cand.push(pool[i]); } }
+    shuffle(cand);
+    return [cand[0], cand[1]];
+  }
+  function arrange(q, pos){
+    var others=[q.distractors[0], q.distractors[1]];
+    shuffle(others);
+    var opts=[], oi=0, i;
+    for(i=0;i<3;i++){
+      if(i===pos){ opts.push(q.correct); } else { opts.push(others[oi++]); }
+    }
+    return opts;
+  }
+  function buildQuestions(mode){
+    var list=[], i, q, pos, lastPos=-1, run=0, t, s, n, d, v;
+    for(i=0;i<TOTAL_QUESTIONS;i++){
+      q={ mode:mode };
+      if(mode==="color"){
+        t=COLORS[randInt(COLORS.length)];
+        d=twoDistractors(COLORS, t, function(a,b){ return a.name===b.name; });
+        q.correct=t; q.distractors=d;
+        q.prompt="哪个是"+t.name+"？";
+      } else if(mode==="shape"){
+        s=SHAPES[randInt(SHAPES.length)];
+        d=twoDistractors(SHAPES, s, function(a,b){ return a.key===b.key; });
+        q.correct=s; q.distractors=d;
+        q.prompt="哪个是"+s.name+"？";
+      } else {
+        n=randInt(NUM_MAX-NUM_MIN+1)+NUM_MIN;
+        d=[];
+        while(d.length<2){
+          v=randInt(NUM_MAX+1)+NUM_MIN; // 1..6
+          if(v!==n && d.indexOf(v)===-1){ d.push(v); }
+        }
+        q.correct=n; q.distractors=d;
+        q.prompt="这里一共有几个？";
+      }
+      /* 答案位置：最多连续两次相同，随后强制改变 */
+      if(run>=2){ pos=(lastPos+1+randInt(2))%3; }
+      else{ pos=randInt(3); }
+      if(pos===lastPos){ run++; } else { lastPos=pos; run=1; }
+      q.answerIndex=pos;
+      q.options=arrange(q, pos);
+      list.push(q);
+    }
+    return list;
+  }
+
+  /* ---------- 图形 ---------- */
+  function shapeSvg(key){
+    var fill="#ffd21f";
+    var body="";
+    if(key==="circle"){ body='<circle cx="50" cy="50" r="43" fill="'+fill+'"/>'; }
+    else if(key==="square"){ body='<rect x="9" y="9" width="82" height="82" rx="8" fill="'+fill+'"/>'; }
+    else if(key==="triangle"){ body='<polygon points="50,9 91,88 9,88" fill="'+fill+'"/>'; }
+    else if(key==="rectangle"){ body='<rect x="5" y="24" width="90" height="52" rx="6" fill="'+fill+'"/>'; }
+    else if(key==="diamond"){ body='<polygon points="50,5 95,50 50,95 5,50" fill="'+fill+'"/>'; }
+    else if(key==="star"){ body='<polygon points="50,6 61,38 95,38 68,60 78,92 50,72 22,92 32,60 5,38 39,38" fill="'+fill+'"/>'; }
+    else if(key==="heart"){ body='<path d="M50,32 C50,10 14,6 14,34 C14,56 50,88 50,88 C50,88 86,56 86,34 C86,6 50,10 50,32 Z" fill="'+fill+'"/>'; }
+    return '<svg viewBox="0 0 100 100">'+body+'</svg>';
+  }
+  function ballSvg(){
+    return '<svg viewBox="0 0 100 100">'+
+      '<circle cx="50" cy="52" r="42" fill="#ff5a5f"/>'+
+      '<circle cx="50" cy="52" r="42" fill="none" stroke="#cf3a40" stroke-width="5"/>'+
+      '<ellipse cx="35" cy="34" rx="12" ry="9" fill="#ffffff" opacity="0.75"/>'+
+      '</svg>';
+  }
+  function cardIcon(mode){
+    if(mode==="color"){
+      return '<svg viewBox="0 0 100 100">'+
+        '<circle cx="37" cy="37" r="26" fill="#ff4d6d"/>'+
+        '<circle cx="63" cy="37" r="26" fill="#ffd21f"/>'+
+        '<circle cx="50" cy="63" r="26" fill="#3aa0ff"/>'+
+        '</svg>';
+    }
+    if(mode==="shape"){
+      return '<svg viewBox="0 0 100 100">'+
+        '<circle cx="30" cy="30" r="20" fill="#ff7ac0"/>'+
+        '<rect x="52" y="10" width="40" height="40" rx="6" fill="#37c6ff"/>'+
+        '<polygon points="50,54 78,96 22,96" fill="#ffd21f"/>'+
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 100 100">'+
+      '<circle cx="32" cy="34" r="18" fill="#ff6b6b"/>'+
+      '<circle cx="68" cy="34" r="18" fill="#ffd21f"/>'+
+      '<circle cx="50" cy="72" r="18" fill="#59d98b"/>'+
+      '</svg>';
+  }
+  function countItemsHTML(n){
+    var html='<div class="count-items">', i;
+    for(i=0;i<n;i++){ html+='<div class="count-item">'+ballSvg()+'</div>'; }
+    return html+'</div>';
+  }
+  /* ---------- 渲染 ---------- */
+  function setScreen(name){
+    var ids=["menu","game","complete"], i, e;
+    for(i=0;i<ids.length;i++){
+      e=$(ids[i]);
+      if(ids[i]===name){ removeClass(e,"hidden"); } else { addClass(e,"hidden"); }
+    }
+    state.screen=name;
+  }
+  function menuCard(mode, title, desc){
+    return '<div class="focusable card" data-mode="'+mode+'" data-speak="'+title+'">'+
+      '<div class="card-icon">'+cardIcon(mode)+'</div>'+
+      '<div class="card-name">'+title+'</div>'+
+      '<div class="card-desc">'+desc+'</div>'+
+      '</div>';
+  }
+  function renderMenu(){
+    var menu=$("menu");
+    menu.innerHTML=
+      '<h1 class="menu-title">快乐学一学</h1>'+
+      '<p class="menu-sub">用遥控器选一选，一起玩游戏吧！</p>'+
+      '<div class="cards">'+
+        menuCard("color","颜色","认一认颜色")+
+        menuCard("shape","形状","认一认形状")+
+        menuCard("count","数数","数一数有几个")+
+      '</div>'+
+      '<p class="menu-hint">方向键移动　·　OK / Enter 选择　·　M 静音</p>';
+    var cards=menu.querySelectorAll(".card"), i;
+    for(i=0;i<cards.length;i++){ bind(cards[i], makeStart(cards[i].getAttribute("data-mode"))); }
+    state.focusables=toArray(menu.querySelectorAll(".focusable"));
+    state.focus=0;
+    updateFocus(true);
+  }
+  function makeStart(mode){
+    return function(){ startMode(mode); };
+  }
+  function modeLabel(mode){
+    if(mode==="color"){ return "颜色"; }
+    if(mode==="shape"){ return "形状"; }
+    return "数数";
+  }
+  function optionsHTML(q){
+    var html="", i, o;
+    for(i=0;i<q.options.length;i++){
+      o=q.options[i];
+      if(state.mode==="color"){
+        html+='<div class="focusable option color-option" data-speak="'+o.name+'" style="background:'+o.hex+'"></div>';
+      } else if(state.mode==="shape"){
+        html+='<div class="focusable option shape-option" data-speak="'+o.name+'">'+shapeSvg(o.key)+'</div>';
+      } else {
+        html+='<div class="focusable option number-option" data-speak="'+cnNum(o)+'">'+o+'</div>';
+      }
+    }
+    return html;
+  }
+  function bindAnswer(el, idx){
+    var act=function(){ if(state.locked){ return; } answer(idx); };
+    el.onclick=function(e){ if(e && e.preventDefault){ e.preventDefault(); } act(); };
+    el.__activate=act;
+  }
+  function renderGame(){
+    var q=state.questions[state.qIndex];
+    var game=$("game");
+    var html='<div class="game-head">'+modeLabel(state.mode)+'　·　第 '+(state.qIndex+1)+' 题 / 共 '+state.questions.length+' 题</div>';
+    html+='<div class="prompt">'+q.prompt+'</div>';
+    if(state.mode==="count"){ html+=countItemsHTML(q.correct); }
+    html+='<div class="options">'+optionsHTML(q)+'</div>';
+    html+='<div class="feedback" id="feedback"></div>';
+    html+='<div class="hint">方向键移动　·　OK / Enter 选择　·　返回键回主菜单　·　M 静音</div>';
+    game.innerHTML=html;
+    var opts=game.querySelectorAll(".option"), i;
+    for(i=0;i<opts.length;i++){ bindAnswer(opts[i], i); }
+    state.focusables=toArray(game.querySelectorAll(".option"));
+    state.focus=0;
+    state.locked=false;
+    updateFocus(true);
+    speakPrompt(q);
+  }
+  function renderComplete(){
+    var done=$("complete"), i, btns;
+    done.innerHTML=
+      '<div class="complete-stars">★ ★ ★</div>'+
+      '<h1 class="complete-title">全部完成，太棒了！</h1>'+
+      '<p class="complete-sub">你一共答对了 '+state.questions.length+' 道题</p>'+
+      '<div class="buttons">'+
+        '<div class="focusable big-btn again" data-speak="再玩一次">再玩一次</div>'+
+        '<div class="focusable big-btn menu-btn" data-speak="回主菜单">回主菜单</div>'+
+      '</div>'+
+      '<p class="menu-hint">方向键移动　·　OK / Enter 选择</p>';
+    btns=done.querySelectorAll(".focusable");
+    bind(btns[0], function(){ startMode(state.mode); });
+    bind(btns[1], function(){ goMenu(); });
+    state.focusables=toArray(btns);
+    state.focus=0;
+    updateFocus(true);
+    speak("全部完成，太棒了！");
+  }
+  function updateFocus(silent){
+    var f=state.focusables, i;
+    for(i=0;i<f.length;i++){ removeClass(f[i],"focused"); }
+    if(f.length===0){ return; }
+    if(state.focus<0){ state.focus=0; }
+    if(state.focus>=f.length){ state.focus=f.length-1; }
+    addClass(f[state.focus],"focused");
+    if(!silent){ speakFocus(); }
+  }
+
+  /* ---------- 流程 ---------- */
+  function startMode(mode){
+    initAudio();
+    state.token++;
+    state.locked=false;
+    hideCelebrate();
+    state.mode=mode;
+    state.questions=buildQuestions(mode);
+    state.qIndex=0;
+    renderGame();
+    setScreen("game");
+  }
+  function goMenu(){
+    state.token++;
+    state.locked=false;
+    hideCelebrate();
+    stopSpeech();
+    renderMenu();
+    setScreen("menu");
+    speak("请选择要玩的游戏。");
+  }
+  function answer(idx){
+    var q=state.questions[state.qIndex];
+    initAudio();
+    if(idx===q.answerIndex){ onCorrect(); } else { onWrong(idx); }
+  }
+  function onCorrect(){
+    state.locked=true;
+    playCorrectSound();
+    speak(pick(["真棒！","答对啦！","你真厉害！"]));
+    showCelebrate();
+    var token=state.token;
+    setTimeout(function(){
+      if(state.screen!=="game" || token!==state.token){ return; }
+      hideCelebrate();
+      state.qIndex++;
+      if(state.qIndex>=state.questions.length){
+        renderComplete();
+        setScreen("complete");
+      } else {
+        renderGame();
+      }
+      state.locked=false;
+    }, 1400);
+  }
+  function onWrong(idx){
+    playWrongSound();
+    speak("再试一次");
+    var fb=$("feedback");
+    if(fb){ fb.className="feedback bad"; fb.innerHTML="再试一次，你可以的！"; }
+    var opts=$("game").querySelectorAll(".option"), el=opts[idx];
+    if(el){
+      addClass(el,"shake");
+      setTimeout(function(){ removeClass(el,"shake"); }, 440);
+    }
+  }
+
+  /* ---------- 庆祝浮层 / 提示 ---------- */
+  function showCelebrate(){
+    var c=$("celebrate");
+    c.innerHTML=
+      '<div class="check">'+'<svg viewBox="0 0 100 100">'+
+        '<circle cx="50" cy="50" r="45" fill="#34c759"/>'+
+        '<circle cx="50" cy="50" r="45" fill="none" stroke="#ffffff" stroke-width="4"/>'+
+        '<polyline points="28,52 44,68 74,34" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '</svg></div>'+
+      '<div class="celebrate-text">'+pick(["答对啦！","真棒！","太厉害了！"])+'</div>'+
+      '<div class="celebrate-stars">★ ★ ★</div>';
+    removeClass(c,"hidden");
+  }
+  function hideCelebrate(){
+    var c=$("celebrate");
+    if(!c){ return; }
+    addClass(c,"hidden");
+    c.innerHTML="";
+  }
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast");
+    if(!t){ return; }
+    t.innerHTML=msg;
+    addClass(t,"show");
+    if(toastTimer){ clearTimeout(toastTimer); }
+    toastTimer=setTimeout(function(){ removeClass(t,"show"); }, 1600);
+  }
+
+  /* ---------- 声音（Web Audio，首次按键后初始化） ---------- */
+  var actx=null;
+  function initAudio(){
+    if(actx){
+      if(actx.state==="suspended" && actx.resume){ try{ actx.resume(); }catch(e){} }
+      return;
+    }
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C){ return; }
+    try{ actx=new C(); }catch(e){ actx=null; }
+  }
+  function tone(freq, start, dur, type, vol){
+    if(!actx || state.muted){ return; }
+    try{
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type=type||"sine";
+      o.frequency.value=freq;
+      var t0=actx.currentTime+start;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol||0.2, t0+0.03);
+      g.gain.linearRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0); o.stop(t0+dur+0.02);
+    }catch(e){}
+  }
+  function playCorrectSound(){
+    tone(523.25, 0, 0.16, "sine", 0.25);
+    tone(659.25, 0.14, 0.16, "sine", 0.25);
+    tone(783.99, 0.28, 0.26, "sine", 0.3);
+  }
+  function playWrongSound(){
+    tone(392, 0, 0.16, "triangle", 0.14);
+    tone(294, 0.16, 0.24, "triangle", 0.14);
+  }
+
+  /* ---------- 中文语音（不支持则安静降级） ---------- */
+  var zhVoice=null;
+  function loadVoices(){
+    if(!window.speechSynthesis){ return; }
+    try{
+      var vs=window.speechSynthesis.getVoices(), i, lg;
+      if(vs && vs.length){
+        for(i=0;i<vs.length;i++){
+          lg=(vs[i].lang||"").toLowerCase();
+          if(lg.indexOf("zh")>-1){ zhVoice=vs[i]; break; }
+        }
+      }
+    }catch(e){}
+  }
+  function speak(text){
+    if(state.muted){ return; }
+    if(!window.speechSynthesis){ return; }
+    if(!zhVoice){ loadVoices(); }
+    if(!zhVoice){ return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u=new window.SpeechSynthesisUtterance(text);
+      u.lang="zh-CN"; u.voice=zhVoice; u.rate=0.95; u.pitch=1.25; u.volume=1;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function stopSpeech(){
+    if(window.speechSynthesis){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+    }
+  }
+
+  /* ---------- 遥控器 / 键盘 ---------- */
+  function getKey(e){
+    var k=e.key;
+    if(k){
+      if(k==="ArrowLeft"||k==="Left"){ return "left"; }
+      if(k==="ArrowRight"||k==="Right"){ return "right"; }
+      if(k==="ArrowUp"||k==="Up"){ return "up"; }
+      if(k==="ArrowDown"||k==="Down"){ return "down"; }
+      if(k==="Enter"){ return "enter"; }
+      if(k===" "||k==="Space"||k==="Spacebar"){ return "space"; }
+      if(k==="Escape"||k==="Esc"){ return "esc"; }
+      if(k==="Backspace"){ return "back"; }
+      if(k==="m"||k==="M"){ return "m"; }
+    }
+    switch(e.keyCode){
+      case 37: return "left";
+      case 38: return "up";
+      case 39: return "right";
+      case 40: return "down";
+      case 13: return "enter";
+      case 32: return "space";
+      case 27: return "esc";
+      case 8:  return "back";
+      case 77: return "m";
+    }
+    return null;
+  }
+  function moveFocus(dir){
+    var f=state.focusables, n;
+    if(!f || !f.length){ return; }
+    n=f.length;
+    state.focus=(state.focus+dir+n)%n;
+    updateFocus(false);
+  }
+  function activate(){
+    var f=state.focusables, el;
+    if(!f || !f.length){ return; }
+    el=f[state.focus];
+    if(el.__activate){ el.__activate(); }
+    else if(el.click){ el.click(); }
+  }
+  function toggleMute(){
+    state.muted=!state.muted;
+    if(state.muted){ stopSpeech(); }
+    toast(state.muted ? "已静音" : "声音已打开");
+  }
+  function tryExitFullscreen(){
+    var d=document;
+    var fs=d.fullscreenElement||d.webkitFullscreenElement||d.msFullscreenElement;
+    if(fs){
+      var fn=d.exitFullscreen||d.webkitExitFullscreen||d.msExitFullscreen;
+      if(fn){ try{ fn.call(d); }catch(e){} }
+    } else {
+      toast("按电视主页键可退出浏览器");
+    }
+  }
+  function handleBack(){
+    if(state.screen==="game"){
+      stopSpeech();
+      goMenu();
+      toast("回到主菜单");
+    } else if(state.screen==="complete"){
+      goMenu();
+    } else {
+      tryExitFullscreen();
+    }
+  }
+  function onKey(e){
+    var k=getKey(e);
+    if(!k){ return; }
+    initAudio();
+    if(k==="left"||k==="right"||k==="up"||k==="down"||k==="space"||k==="back"||k==="enter"||k==="esc"){
+      if(e.preventDefault){ e.preventDefault(); }
+    }
+    if(k==="m"){ toggleMute(); return; }
+    if(k==="back"||k==="esc"){ handleBack(); return; }
+    if(state.locked){ return; }
+    if(k==="left"||k==="up"){ moveFocus(-1); return; }
+    if(k==="right"||k==="down"){ moveFocus(1); return; }
+    if(k==="enter"||k==="space"){ activate(); return; }
+  }
+
+  /* ---------- 初始化 ---------- */
+  function init(){
+    renderMenu();
+    setScreen("menu");
+    document.addEventListener("keydown", onKey, false);
+    document.addEventListener("mousedown", initAudio, false);
+    document.addEventListener("click", initAudio, false);
+    document.addEventListener("touchstart", initAudio, false);
+    if(window.speechSynthesis){
+      loadVoices();
+      try{ window.speechSynthesis.onvoiceschanged=loadVoices; }catch(e){}
+    }
+  }
+  if(document.readyState==="complete" || document.readyState==="interactive"){
+    init();
+  } else {
+    document.addEventListener("DOMContentLoaded", init, false);
+  }
+})();
+</script>
+</body>
+</html>
